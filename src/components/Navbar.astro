@@ -1,7 +1,7 @@
 ---
 import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-import { site, isTodo } from '../data/site';
+import { site, isTodo, shownReviews } from '../data/site';
 
 interface Props {
 	devisHref?: string;
@@ -13,7 +13,8 @@ const links = [
 	{ href: '/#prestations', label: 'Prestations' },
 	{ href: '/#entreprise', label: "L'entreprise" },
 	{ href: '/realisations/', label: 'Réalisations' },
-	{ href: '/#avis', label: 'Avis clients' },
+	// Lien masqué tant qu'aucun avis n'est publié (voir src/data/site.ts)
+	...(shownReviews.length > 0 ? [{ href: '/#avis', label: 'Avis clients' }] : []),
 ];
 ---
 

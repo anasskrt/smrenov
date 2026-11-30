@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { reviews, rating, site, isTodo } from '../data/site';
+import { shownReviews as reviews, rating, showRating, site, isTodo } from '../data/site';
 ---
 
 <section id="avis" class="reviews" aria-labelledby="reviews-title">
@@ -8,12 +8,18 @@ import { reviews, rating, site, isTodo } from '../data/site';
 		<div class="reviews__head">
 			<h2 id="reviews-title" class="title">Ce que disent nos clients</h2>
 			<div class="rating">
-				<p class="rating__score">
-					<span class:list={{ todo: isTodo(rating.score) }}>{rating.score}</span><span class="rating__max">/5</span>
-				</p>
-				<p class="rating__meta">
-					Note Google, <span class:list={{ todo: isTodo(rating.count) }}>{rating.count}</span> avis
-				</p>
+				{
+					showRating && (
+						<>
+							<p class="rating__score">
+								<span class:list={{ todo: isTodo(rating.score) }}>{rating.score}</span><span class="rating__max">/5</span>
+							</p>
+							<p class="rating__meta">
+								Note Google, <span class:list={{ todo: isTodo(rating.count) }}>{rating.count}</span> avis
+							</p>
+						</>
+					)
+				}
 				<a class="link" href={site.googleReviewsUrl} target="_blank" rel="noopener">Laisser un avis sur Google</a>
 			</div>
 		</div>

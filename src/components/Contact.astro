@@ -37,8 +37,8 @@ import { site, isTodo } from '../data/site';
 				<li>
 					<Icon name="pin" />
 					<div>
-						<span class="contact__label">Adresse</span>
-						<p>{site.address}, {site.postalCode} {site.addressCity}</p>
+						<span class="contact__label">Zone d'intervention</span>
+						<p>{site.radiusKm}&nbsp;km autour de {site.city}, depuis {site.addressCity}</p>
 					</div>
 				</li>
 			</ul>
@@ -275,6 +275,11 @@ import { site, isTodo } from '../data/site';
 		status.className = `form__status ${state === 'todo' ? 'todo' : `is-${state}`}`;
 	};
 
+	// Retour d'un envoi sans JavaScript (le script PHP redirige vers /?devis=envoye#devis)
+	const sent = new URLSearchParams(location.search).get('devis');
+	if (sent === 'envoye') setStatus('Demande envoyée. Nous vous recontactons pour convenir d’une visite.', 'success');
+	if (sent === 'erreur') setStatus('L’envoi a échoué. Réessayez ou appelez-nous directement.', 'error');
+
 	form?.addEventListener('submit', async (event) => {
 		event.preventDefault();
 		const endpoint = form.dataset.endpoint;
@@ -300,7 +305,13 @@ import { site, isTodo } from '../data/site';
 
 		try {
 			const response = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-			if (!response.ok) throw new Error(String(response.status));
+			const result = await response.json().catch(() => null);
+			if (!response.ok) {
+				// Erreur de saisie (422) ou trop de demandes (429) : on affiche le message du serveur
+				const message = response.status === 422 || response.status === 429 ? result?.message : null;
+				setStatus(message ?? 'L’envoi a échoué. Réessayez dans un instant ou appelez-nous directement.', 'error');
+				return;
+			}
 			form.reset();
 			setStatus('Demande envoyée. Nous vous recontactons pour convenir d’une visite.', 'success');
 		} catch {

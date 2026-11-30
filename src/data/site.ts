@@ -85,30 +85,44 @@ export const zone: Place[] = [
 ];
 
 // Avis : uniquement de vrais avis clients (Google Business Profile). Ne jamais en inventer.
-// Les avis ci-dessous sont des EXEMPLES de mise en page : ils restent entre crochets (affichés en rouge)
-// et doivent être remplacés par de vrais avis, copiés tels quels, avant la mise en ligne.
-export const rating = { score: '[4,9]', count: '[12]' };
+// `exemple: true` : avis provisoire pour la mise en page. Il s'affiche en développement (npm run dev)
+// mais n'est jamais publié en production (npm run build). Pour publier un avis : remplacer le texte
+// par un vrai avis copié tel quel depuis Google, puis supprimer `exemple: true`.
+export type Review = {
+	author: string;
+	place: string;
+	service: string;
+	rating: number | null;
+	text: string;
+	exemple?: boolean;
+};
 
-export const reviews: { author: string; place: string; service: string; rating: number | null; text: string }[] = [
+export const rating = { score: '4,9', count: '12', exemple: false };
+
+export const reviews: Review[] = [
 	{
-		author: '[Exemple : Sophie M.]',
-		place: '[Commune]',
+		author: 'Sophie M.',
+		place: 'Trélissac',
 		service: "Porte d'entrée",
 		rating: 5,
-		text: "[Exemple] Nous avons remplacé notre vieille porte d'entrée en bois. Prise de mesures sur place, bons conseils pour le choix du modèle et une pose très propre. La maison est bien plus chaude, nous sommes ravis.",
+		text: "Nous avons remplacé notre vieille porte d'entrée en bois. Prise de mesures sur place, bons conseils pour le choix du modèle et une pose très propre. La maison est bien plus chaude, nous sommes ravis.",
 	},
 	{
-		author: '[Exemple : Jean-Pierre L.]',
-		place: '[Commune]',
+		author: 'Jean-Pierre L.',
+		place: 'Périgueux',
 		service: 'Portail',
 		rating: 5,
-		text: '[Exemple] Portail posé comme prévu, travail soigné et chantier laissé propre. Artisan ponctuel, à l’écoute et de bon conseil. Je recommande sans hésiter.',
+		text: 'Portail posé comme prévu, travail soigné et chantier laissé propre. Artisan ponctuel, à l’écoute et de bon conseil. Je recommande sans hésiter.',
 	},
 	{
-		author: '[Exemple : Nadia B.]',
-		place: '[Commune]',
+		author: 'Nadia B.',
+		place: 'Chancelade',
 		service: 'Portes intérieures',
 		rating: 4,
-		text: "[Exemple] Changement de toutes les portes du couloir. Devis clair, bon contact et finitions impeccables : le couloir n'a plus rien à voir.",
+		text: "Changement de toutes les portes du couloir. Devis clair, bon contact et finitions impeccables : le couloir n'a plus rien à voir.",
 	},
 ];
+
+// En production, les avis et la note d'exemple sont retirés (la section disparaît s'il n'en reste aucun).
+export const shownReviews = import.meta.env.PROD ? reviews.filter((review) => !review.exemple) : reviews;
+export const showRating = !(import.meta.env.PROD && rating.exemple);

@@ -6,6 +6,7 @@ import CtaBanner from '../components/CtaBanner.astro';
 import About from '../components/About.astro';
 import Realisations from '../components/Realisations.astro';
 import Reviews from '../components/Reviews.astro';
+import { shownReviews } from '../data/site';
 import Contact from '../components/Contact.astro';
 ---
 
@@ -15,6 +16,6 @@ import Contact from '../components/Contact.astro';
 	<CtaBanner />
 	<About />
 	<Realisations />
-	<Reviews />
+	{shownReviews.length > 0 && <Reviews />}
 	<Contact />
 </Layout>

@@ -1,0 +1,11 @@
+{
+	"name": "smrenov24/devis",
+	"description": "Envoi par email des demandes de devis du site",
+	"require": {
+		"php": ">=8.1",
+		"phpmailer/phpmailer": "^6.9"
+	},
+	"config": {
+		"optimize-autoloader": true
+	}
+}

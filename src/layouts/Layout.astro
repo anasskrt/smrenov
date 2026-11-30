@@ -42,9 +42,9 @@ const business = {
 	logo: new URL('/favicon.svg', siteUrl).href,
 	telephone: site.phoneIntl,
 	email: site.email,
+	// Entreprise sans local recevant du public : pas de rue, seulement la commune (cohérent avec la fiche Google)
 	address: {
 		'@type': 'PostalAddress',
-		streetAddress: site.address,
 		postalCode: site.postalCode,
 		addressLocality: site.addressCity,
 		addressRegion: 'Nouvelle-Aquitaine',
