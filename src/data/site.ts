@@ -20,6 +20,7 @@ export const site = {
 	email: 'smrenov24@gmail.com',
 	emailHref: 'mailto:smrenov24@gmail.com',
 	whatsappHref: 'https://wa.me/33627027286',
+	// Adresse du domicile : affichée uniquement dans les mentions légales (obligation légale), pas sur les autres pages.
 	address: '11 allée de Sourbarie',
 	postalCode: '24460',
 	addressCity: "Château-l'Évêque",
@@ -29,8 +30,9 @@ export const site = {
 	// Lien Google pour laisser un avis (fiche Google Business Profile).
 	googleReviewsUrl: 'https://g.page/r/CRANlgASBZPYEBI/review',
 
-	// Adresse d'envoi du formulaire de devis. Laisser vide tant que l'envoi n'est pas branché.
-	formEndpoint: '',
+	// Adresse d'envoi du formulaire de devis : script PHP php/devis.php (actif dans le conteneur Docker,
+	// pas avec « npm run dev »). Laisser vide pour désactiver l'envoi.
+	formEndpoint: '/api/devis',
 
 	// Informations légales (mentions légales)
 	legal: {
